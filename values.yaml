@@ -17,3 +17,18 @@ apps:
     port: 8080
     path: /
     imageTag: "latest"
+  wire-transfer-audit:
+    runtime: quarkus
+    port: 8080
+    path: /
+    imageTag: "latest"
+  wire-transfer-notify:
+    runtime: quarkus
+    port: 8080
+    path: /
+    imageTag: "latest"
+  wire-transfer-compliance:
+    runtime: quarkus
+    port: 8080
+    path: /
+    imageTag: "latest"
