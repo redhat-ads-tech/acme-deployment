@@ -1,17 +1,20 @@
+{{- $env := .Values.env | default "prod" }}
 {{- range $name, $app := .Values.apps }}
+{{- if or (not $.Values.only) (eq $.Values.only $name) }}
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ $name }}-prod
+  name: {{ $name }}-{{ $env }}
   labels:
     app: {{ $name }}
-    tier: prod
+    tier: {{ $env }}
 spec:
   selector:
     app: {{ $name }}
-    tier: prod
+    tier: {{ $env }}
   ports:
     - port: {{ $app.port }}
       targetPort: {{ $app.port }}
+{{- end }}
 {{- end }}

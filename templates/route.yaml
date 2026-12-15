@@ -1,20 +1,23 @@
+{{- $env := .Values.env | default "prod" }}
 {{- range $name, $app := .Values.apps }}
+{{- if or (not $.Values.only) (eq $.Values.only $name) }}
 ---
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
-  name: {{ $name }}-prod
+  name: {{ $name }}-{{ $env }}
   labels:
     app: {{ $name }}
-    tier: prod
+    tier: {{ $env }}
 spec:
-  host: {{ $name }}-{{ $.Values.guid }}.{{ $.Values.domain }}
+  host: {{ $name }}{{ if ne $env "prod" }}-{{ $env }}{{ end }}-{{ $.Values.guid }}.{{ $.Values.domain }}
   to:
     kind: Service
-    name: {{ $name }}-prod
+    name: {{ $name }}-{{ $env }}
   port:
     targetPort: {{ $app.port }}
   tls:
     termination: edge
     insecureEdgeTerminationPolicy: Redirect
+{{- end }}
 {{- end }}
