@@ -1,5 +1,9 @@
 guid: ""
 domain: ""
+# the environment rendered (prod, qa), and one app only when set (GitOps Promoter hydration
+# renders each app and environment into its own branch); the defaults render every app for prod
+env: prod
+only: ""
 
 apps:
   report-generator-app:

@@ -1,12 +1,14 @@
+{{- $env := .Values.env | default "prod" }}
 {{- range $name, $app := .Values.apps }}
+{{- if or (not $.Values.only) (eq $.Values.only $name) }}
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ $name }}-prod
+  name: {{ $name }}-{{ $env }}
   labels:
     app: {{ $name }}
-    tier: prod
+    tier: {{ $env }}
     # Drives the runtime icon in the OpenShift Topology view, so the graph
     # shows what each application actually is -- Tomcat for the two WAR
     # deployments, Spring Boot for the JAR -- instead of three identical
@@ -17,12 +19,12 @@ spec:
   selector:
     matchLabels:
       app: {{ $name }}
-      tier: prod
+      tier: {{ $env }}
   template:
     metadata:
       labels:
         app: {{ $name }}
-        tier: prod
+        tier: {{ $env }}
         app.kubernetes.io/name: {{ $app.runtime }}
     spec:
       containers:
@@ -41,4 +43,5 @@ spec:
               memory: 256Mi
             limits:
               memory: 512Mi
+{{- end }}
 {{- end }}
